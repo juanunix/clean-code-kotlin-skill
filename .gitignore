@@ -1,0 +1,20 @@
+# Gradle
+.gradle/
+build/
+
+# Keep the Gradle wrapper jar (needed for ./gradlew to work)
+!gradle/wrapper/gradle-wrapper.jar
+
+# Kotlin
+.kotlin/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
