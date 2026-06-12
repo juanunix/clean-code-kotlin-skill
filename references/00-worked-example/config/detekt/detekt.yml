@@ -1,0 +1,25 @@
+# Minimal detekt overrides. `buildUponDefaultConfig = true` keeps all the
+# sensible defaults; here we only tune a few rules to match Clean Code.
+complexity:
+  LongMethod:
+    threshold: 20          # chapter 3: functions should be small
+  LongParameterList:
+    functionThreshold: 4   # chapter 3: 0-2 args ideal, wrap clumps past that
+  TooManyFunctions:
+    thresholdInClasses: 11
+
+naming:
+  FunctionNaming:
+    # Allow `fun \`reads like a sentence\`()` test names (chapter 9).
+    ignoreAnnotated: ['Test']
+
+style:
+  MagicNumber:
+    ignoreEnums: true
+    ignoreNumbers: ['-1', '0', '1', '2']
+  ReturnCount:
+    max: 4                 # guard clauses are fine (chapter 3)
+  ForbiddenComment:        # flag leftover markers (chapter 4: clean up TODOs)
+    comments:
+      - value: 'FIXME:'
+      - value: 'STOPSHIP:'
